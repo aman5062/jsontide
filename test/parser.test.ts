@@ -162,6 +162,8 @@ describe('messy model output', () => {
     ['text around it', 'Sure! Here is the JSON:\n\n{"a":1}\n\nLet me know.', { a: 1 }],
     ['text, then a fence', 'Here you go:\n```json\n[1,2]\n```\nDone', [1, 2]],
     ['brackets in the text', 'I [really] like {this}: {"a":1}', { a: 1 }],
+    ['text, then keys without quotes', "Here is {the} data for {a few} people:\n{name: 'Asha', tags: [1, 2,],}", { name: 'Asha', tags: [1, 2] }],
+    ['text, then a spaced key without quotes', 'Sure! { first_name : "Asha" }', { first_name: 'Asha' }],
     ['thinking block', '<think>maybe {"a":0}?</think>\n{"a":1}', { a: 1 }],
     ['trailing commas', '{"a":[1,2,],}', { a: [1, 2] }],
     ['single quotes', "{'a':'it\\'s'}", { a: "it's" }],

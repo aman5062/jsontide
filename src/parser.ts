@@ -36,6 +36,7 @@ interface Listener {
 const enum S {
   Prose,
   RootCheck,
+  RootKey,
   Value,
   FirstValueOrEnd,
   KeyOrEnd,
@@ -96,6 +97,7 @@ export class JsonParser<T = unknown> {
   private hex = '';
   private bare = '';
   private pendingOpener = '';
+  private pendingKey = '';
   private sawProse = false;
   private tail = '';
   private thinking = false;
@@ -231,10 +233,30 @@ export class JsonParser<T = unknown> {
         if (isSpace(c)) return i + 1;
         if ((this.pendingOpener === '{' ? /["'\u201c}]/ : /["'\u201c{[\]\d-]/).test(c)) {
           this.open(this.pendingOpener === '[');
+        } else if (this.pendingOpener === '{' && /[\p{L}_$]/u.test(c)) {
+          this.pendingKey = '';
+          this.state = S.RootKey;
         } else {
           this.state = S.Prose;
         }
         return i;
+
+      case S.RootKey: {
+        // `{name:` starts an object, but `{name}` or `{a few words}` is just part of a sentence.
+        const afterSpace = /\s$/.test(this.pendingKey);
+        if (isSpace(c) || (!afterSpace && /[\p{L}\d_$-]/u.test(c))) {
+          this.pendingKey += c;
+          return i + 1;
+        }
+        if (c !== ':') {
+          this.state = S.Prose;
+          return i;
+        }
+        const key = this.pendingKey;
+        this.open(false);
+        for (let k = 0; k < key.length; ) k = this.step(key, k);
+        return i;
+      }
 
       case S.Comment:
         return this.readComment(c, i);
