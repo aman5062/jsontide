@@ -1,6 +1,6 @@
 {
   "name": "jsontide-parser",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Streaming JSON parser for AI apps. Reads each chunk once, handles messy model output, and gives you typed partial results.",
   "keywords": [
     "json",
@@ -23,7 +23,7 @@
   "bugs": {
     "url": "https://github.com/aman5062/jsontide/issues"
   },
-  "homepage": "https://github.com/aman5062/jsontide#readme",
+  "homepage": "https://aman5062.github.io/jsontide/",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -52,12 +52,16 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "bench": "node bench/bench.mjs",
-    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "site": "node site/build.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "best-effort-json-parser": "^1.5.1",
+    "esbuild": "^0.28.2",
     "fast-check": "^5.0.1",
+    "highlight.js": "^11.13.0",
+    "marked": "^18.4.4",
     "partial-json": "^0.1.7",
     "tsup": "^9.0.0",
     "typescript": "5.9",

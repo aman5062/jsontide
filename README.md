@@ -3,6 +3,8 @@
 [![CI](https://github.com/aman5062/jsontide/actions/workflows/ci.yml/badge.svg)](https://github.com/aman5062/jsontide/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+[Documentation](https://aman5062.github.io/jsontide/) · [Playground](https://aman5062.github.io/jsontide/playground/) · [API](https://aman5062.github.io/jsontide/api/)
+
 **Use JSON from an AI model while it is still arriving.** jsontide turns a stream of text into typed, partial results you can show right away.
 
 - **Reads each character once.** Other parsers start again with every chunk, which gets slow for long replies
