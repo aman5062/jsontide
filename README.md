@@ -15,14 +15,14 @@
 ## Install
 
 ```bash
-npm install jsontide
+npm install @aman5062/jsontide
 ```
 
 ## Quick start
 
 ```ts
 import OpenAI from 'openai';
-import { streamJson } from 'jsontide';
+import { streamJson } from '@aman5062/jsontide';
 import { z } from 'zod';
 
 const Recipe = z.object({ title: z.string(), steps: z.array(z.string()), minutes: z.number() });
@@ -49,7 +49,7 @@ Reading stops as soon as the JSON is complete, so any text or usage data after i
 ## Work on list items as they finish
 
 ```ts
-import { streamItems } from 'jsontide';
+import { streamItems } from '@aman5062/jsontide';
 
 for await (const product of streamItems(response, 'products.*', { schema: Product })) {
   await save(product); // runs for the first product while the rest are still being written
@@ -59,7 +59,7 @@ for await (const product of streamItems(response, 'products.*', { schema: Produc
 ## Use the parser directly
 
 ```ts
-import { JsonParser } from 'jsontide';
+import { JsonParser } from '@aman5062/jsontide';
 
 const parser = new JsonParser();
 parser.onText('answer', (piece) => process.stdout.write(piece)); // typing effect
